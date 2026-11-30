@@ -201,7 +201,7 @@ p, li { max-width: var(--measure); }
   text-transform: uppercase;
   color: var(--muted);
 }
-.site-nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem clamp(0.9rem, 3vw, 2.2rem); list-style: none; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem clamp(0.9rem, 1.6vw, 1.3rem); list-style: none; }
 .site-nav a {
   font-family: var(--f-mono);
   font-size: 0.85rem;
@@ -740,10 +740,10 @@ p, li { max-width: var(--measure); }
    1366x768. Phone: headline, then the demo, then the text, buttons and status line. */
 .hero-demo { padding-block: clamp(1.4rem, 3vw, 2.4rem) clamp(2rem, 4vw, 3rem); }
 .hero-demo .container { max-width: 1320px; }
-.hero-grid { display: grid; gap: 1.2rem; grid-template-areas: "head" "demo" "body"; }
+.hero-grid { display: grid; gap: 1.2rem; grid-template-areas: "head" "body" "demo"; }
 .hero-head { grid-area: head; display: flex; flex-direction: column; gap: 0.8rem; }
 .hero-body { grid-area: body; display: flex; flex-direction: column; gap: 1.1rem; }
-.hero-grid > .change-demo { grid-area: demo; min-width: 0; }
+.hero-grid > .hero-demo-col { grid-area: demo; min-width: 0; display: flex; flex-direction: column; gap: 0.9rem; }
 .hero-demo .status-line { margin-top: 0.2rem; }
 @media (min-width: 1024px) {
   .hero-grid {
@@ -868,3 +868,82 @@ html:not(.js) .scan-example .demo-top { display: none; }
 .team-photo { margin: 0 0 1.6rem; max-width: 26rem; }
 .team-photo img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) / 2); }
 .team-photo figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 0.45rem; max-width: none; }
+
+/* ---------- utility ---------- */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- home: brand line and demo introduction ---------- */
+.brand-line {
+  font-family: var(--f-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.demo-intro { scroll-margin-top: 1rem; }
+.demo-intro h2 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); }
+.demo-intro p { font-size: 0.98rem; margin-top: 0.4rem; max-width: 64ch; }
+
+/* ---------- home: three value cards ---------- */
+.value-section { padding-block: clamp(1.6rem, 3vw, 2.4rem); }
+.value-cards h3 { font-size: 1.15rem; }
+
+/* ---------- partners & investors card: short facts ---------- */
+.brief-facts { display: grid; gap: 0.15rem 0; margin: 0.2rem 0 0.4rem; }
+.brief-facts dt {
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.55rem;
+}
+.brief-facts dd { margin: 0; font-size: 0.95rem; }
+
+/* ---------- home: team as three cards ---------- */
+.team-role { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+@media (min-width: 900px) {
+  .team-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  .team-cards > li + li { border-top: 0; }
+  .team-cards > li:has(.team-portrait) { display: flex; flex-direction: column; gap: 0.9rem; }
+  .team-cards .team-portrait { width: 8.5rem; }
+}
+
+/* ---------- News & Events ---------- */
+.news-strip { background: var(--ink); color: var(--panel-text); }
+.news-strip-text {
+  max-width: none; margin: 0 auto; padding: 0.55rem 1.25rem; text-align: center;
+  font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+.news-strip a { color: var(--amber-bright); font-weight: 500; }
+.news-strip a:hover { color: #FFFFFF; }
+.news-list { list-style: none; display: flex; flex-direction: column; }
+.news-item { padding-block: 1.2rem; }
+.news-item + .news-item { border-top: 1px solid var(--film); }
+.news-list > .news-item:first-child { padding-top: 0; }
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.45rem; }
+.news-title { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.news-title a { color: var(--ink); text-decoration-color: var(--film); }
+.news-title a:hover { text-decoration-color: var(--amber); }
+.news-summary { font-size: 0.98rem; }
+.article-dateline { font-family: var(--f-mono); font-size: 0.9rem; color: var(--ink); }
+.article-contact { border-top: 1px solid var(--film); padding-top: 1rem; }
+
+/* ---------- "Talk to us": partners & investors card across the full width ---------- */
+.brief-facts > div + div { margin-top: 0.1rem; }
+@media (min-width: 900px) {
+  .audiences { grid-template-columns: repeat(2, 1fr); }
+  .audience-action .btn { min-height: 0; }
+  .audiences > li.audience-wide {
+    grid-column: 1 / -1;
+    max-width: none;  /* the global p, li reading measure would cap this full-width card */
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 0.6rem 2.4rem;
+    align-items: start;
+  }
+  .audience-wide h3 { grid-column: 1 / -1; }
+  .audience-wide .brief-facts { grid-template-columns: 1fr 1fr; gap: 0.2rem 1.8rem; margin: 0; }
+  .audience-wide-side { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; }
+}

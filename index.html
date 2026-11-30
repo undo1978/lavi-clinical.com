@@ -50,7 +50,7 @@
   },
   "url": "https://lavi-clinical.com/",
   "logo": "https://lavi-clinical.com/logo-mark.png",
-  "email": "andreas@lavi-clinical.com",
+  "email": "info@lavi-clinical.com",
   "telephone": "+3725012118",
   "address": {
     "@type": "PostalAddress",
@@ -93,6 +93,9 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<!-- News strip: filled from content/news.js while it is in date; otherwise it stays hidden. -->
+<aside class="news-strip" id="news-strip" aria-label="Upcoming event" hidden></aside>
+<script src="/content/news.js"></script>
 
 <header class="site-header">
   <div class="container">
@@ -104,6 +107,7 @@
         <li><a href="/hospitals.html">Hospitals</a></li>
         <li><a href="/validation.html">Evidence</a></li>
         <li><a href="/technology.html">Technology</a></li>
+        <li><a href="/news.html">News &amp; Events</a></li>
         <li><a href="/company.html">Company</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -118,20 +122,27 @@
     <div class="container hero-grid">
       <div class="hero-head">
         <p class="kicker">Lävi Clinical Suite · Longitudinal brain MRI</p>
-        <h1>Not every difference is disease.</h1>
+        <h1>See what changed between brain MRI scans.</h1>
+        <p class="standfirst">Lävi develops software that helps radiologists compare brain MRI
+          examinations taken months or years apart. It highlights possible changes and checks
+          whether the two scans are technically comparable.</p>
+        <p class="brand-line">Not every difference is disease.</p>
         <p class="hero-status">Lävi Delta is in development and is not CE-marked.</p>
       </div>
       <div class="hero-body">
-        <p class="standfirst">We develop technology for detecting and assessing meaningful
-          change between serial brain MRI examinations. Lävi Delta, our first product, supports
-          the radiologist in follow-up brain MRI: it shows on a map where the signal has changed
-          between two examinations. When the two cannot be compared on technical grounds, it says
-          so and withholds the result.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:andreas@lavi-clinical.com?subject=Clinical%20collaboration">Clinical collaboration</a>
-          <a class="btn btn-secondary" href="#what-it-does">Explore Lävi Delta →</a>
+          <a class="btn btn-primary" href="#demo-intro">See how it works</a>
+          <a class="btn btn-secondary" href="mailto:info@lavi-clinical.com">Contact us</a>
         </div>
         <p class="status-line" data-status="heroStatusLine">Clinical validation and regulatory development in progress · not CE-marked</p>
+      </div>
+      <div class="hero-demo-col">
+      <!-- 3. Demo introduction -->
+      <div class="demo-intro" id="demo-intro">
+        <h2>The same patient. Two MRI scans. What actually changed?</h2>
+        <p>Scans taken months or years apart rarely line up exactly. The patient lies
+          differently, and the scanner or its settings may have changed, so not every
+          difference on the screen is a change in the patient.</p>
       </div>
       <figure class="figure-panel change-demo" id="change-demo" aria-labelledby="demo-caption">
         <div class="demo-top">
@@ -202,6 +213,28 @@
           </details>
         </div>
       </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Value, in three lines ============ -->
+  <section class="section value-section" aria-labelledby="value-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="value-title">In short</h2>
+      <ul class="domains value-cards">
+        <li>
+          <h3>Spot changes</h3>
+          <p>Visualise possible changes between follow-up brain MRI examinations.</p>
+        </li>
+        <li>
+          <h3>Check comparability</h3>
+          <p>Identify when technical differences between scans may make a comparison unreliable.</p>
+        </li>
+        <li>
+          <h3>Fit the clinical workflow</h3>
+          <p>Designed for integration with existing hospital imaging infrastructure.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -330,43 +363,130 @@
     </div>
   </section>
 
+  <!-- ============ News & Events (from content/news.js) ============ -->
+  <section class="section" id="news" data-news-section>
+    <div class="container section-grid">
+      <div class="section-head">
+        <p class="kicker"><span class="kicker-no">04</span> — News &amp; Events</p>
+        <h2>News &amp; Events</h2>
+      </div>
+      <div>
+        <ol class="news-list" data-news-list data-news-limit="3"></ol>
+        <p class="more-links"><a href="/news.html">All news and events →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Team (shortened from company.html) ============ -->
+  <section class="section" id="team">
+    <div class="container section-grid">
+      <div class="section-head">
+        <p class="kicker"><span class="kicker-no">05</span> — Team</p>
+        <h2>Our team</h2>
+      </div>
+      <div>
+        <ul class="team team-cards">
+          <li>
+            <img class="team-portrait" src="/img/team-andreas.webp" width="320" height="400" loading="lazy" decoding="async"
+              alt="Andreas Müürsepp, in glasses and a blue shirt, working on a laptop outdoors.">
+            <div>
+              <h3>Andreas Müürsepp</h3>
+              <p class="team-role">Founder &amp; CEO, Neuroradiologist</p>
+              <p>Andreas reads longitudinal brain MRI clinically and drove the design of the
+                Lävi Delta pipeline from its first version.</p>
+            </div>
+          </li>
+          <li>
+            <img class="team-portrait" src="/img/team-alvar.webp" width="320" height="400" loading="lazy" decoding="async"
+              alt="Alvar Haug, portrait.">
+            <div>
+              <h3>Alvar Haug</h3>
+              <p class="team-role">Co-founder &amp; CTO</p>
+              <p>Runs infrastructure, deployment and security — the plumbing a clinical system
+                stands on.</p>
+            </div>
+          </li>
+          <li>
+            <img class="team-portrait" src="/img/team-anna-liisa.webp" width="320" height="400" loading="lazy" decoding="async"
+              alt="Anna-Liisa Rossi, portrait.">
+            <div>
+              <h3>Anna-Liisa Rossi</h3>
+              <p class="team-role">COO</p>
+              <p>Runs operations: partnerships with hospitals and coordination of the planned
+                reader study.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="more-links"><a href="/company.html#team">The company, team and roadmap →</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 5. Contact, by audience ============ -->
   <section class="section" id="contact">
     <div class="container section-grid">
       <div class="section-head">
-        <p class="kicker"><span class="kicker-no">04</span> — Contact</p>
+        <p class="kicker"><span class="kicker-no">06</span> — Contact</p>
         <h2>Talk to us</h2>
       </div>
       <div class="contact-block">
-        <p>One address for everyone — the subject line tells us who is writing. Andreas, the
-          CEO, answers his own email.</p>
+        <p>One address for everyone — the subject line tells us who is writing.</p>
         <ul class="audiences">
           <li>
             <h3>Hospitals</h3>
             <p>If your department reads follow-up brain MRI routinely, we can talk through what
               a pilot would involve. Today a pilot is a research collaboration inside your own
               network, not clinical use. <a href="/hospitals.html#offer">What a pilot involves</a>.</p>
-            <p class="audience-action"><a class="btn btn-primary" href="mailto:andreas@lavi-clinical.com?subject=Clinical%20collaboration">Talk to us about a pilot in your department</a></p>
-          </li>
-          <li>
-            <h3>Partners and investors</h3>
-            <p>The evidence plan and the technical architecture, examined in detail. We
-              maintain dated internal development, validation and evidence-planning
-              documentation; selected material can be shared in qualified conversations
-              under NDA or controlled data-room access.</p>
-            <p>Research or technology partner?
-              <a href="mailto:andreas@lavi-clinical.com?subject=Research%20collaboration">Write about research collaboration</a>.</p>
-            <p class="audience-action"><a class="btn btn-secondary" href="mailto:andreas@lavi-clinical.com?subject=Investor%20conversation">Start an investor conversation →</a></p>
+            <p class="audience-action"><a class="btn btn-primary" href="mailto:info@lavi-clinical.com?subject=Clinical%20collaboration">Talk to us about a pilot in your department</a></p>
           </li>
           <li>
             <h3>Radiologists</h3>
             <p>What the change map shows, how it would fit a follow-up read, and what it does
               not do. A neuroradiologist answers.</p>
-            <p class="audience-action"><a class="btn btn-secondary" href="mailto:andreas@lavi-clinical.com?subject=Question%20about%20L%C3%A4vi%20Delta">Ask us about the software →</a></p>
+            <p class="audience-action"><a class="btn btn-secondary" href="mailto:info@lavi-clinical.com?subject=Question%20about%20L%C3%A4vi%20Delta">Ask us about the software →</a></p>
+          </li>
+          <li class="audience-wide">
+            <h3>Partners and investors</h3>
+            <dl class="brief-facts">
+              <div>
+                <dt>The problem</dt>
+                <dd>A follow-up brain MRI is compared with a scan taken months or years earlier,
+                  often on a different scanner. Some of what looks like change is only the
+                  difference between the two machines.</dd>
+              </div>
+              <div>
+                <dt>Who it is for</dt>
+                <dd>Radiologists who read follow-up brain MRI, and the radiology departments and
+                  imaging organisations they work in.</dd>
+              </div>
+              <div>
+                <dt>The product</dt>
+                <dd>Lävi Delta shows the radiologist, on a colour map, where the signal has changed
+                  between two examinations, and says so when the two cannot fairly be compared.</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd><span data-status="heroStatusLine">Clinical validation and regulatory development in progress · not CE-marked</span>.</dd>
+              </div>
+              <div>
+                <dt>Reaching the founders</dt>
+                <dd>Write to <a href="mailto:info@lavi-clinical.com?subject=Investor%20conversation">info@lavi-clinical.com</a>
+                  with the subject “Investor conversation”.</dd>
+              </div>
+            </dl>
+            <div class="audience-wide-side">
+              <p>The evidence plan and the technical architecture, examined in detail. We
+                maintain dated internal development, validation and evidence-planning
+                documentation; selected material can be shared in qualified conversations
+                under NDA or controlled data-room access.</p>
+              <p>Research or technology partner?
+                <a href="mailto:info@lavi-clinical.com?subject=Research%20collaboration">Write about research collaboration</a>.</p>
+              <p class="audience-action"><a class="btn btn-secondary" href="mailto:info@lavi-clinical.com?subject=Investor%20conversation">Start an investor conversation →</a></p>
+            </div>
           </li>
         </ul>
         <div class="contact-lines">
-          <span><a href="mailto:andreas@lavi-clinical.com">andreas@lavi-clinical.com</a></span>
+          <span><a href="mailto:info@lavi-clinical.com">info@lavi-clinical.com</a></span>
           <span><a href="tel:+3725012118">+372 501 2118</a></span>
           <span><a href="https://www.linkedin.com/company/lavi-clinical-suite/" rel="external">LinkedIn</a></span>
         </div>
@@ -391,7 +511,7 @@
         <ul>
           <li>Aardla tn 62, 50413 Tartu, Estonia</li>
           <li>Registry code 17396580</li>
-          <li><a href="mailto:andreas@lavi-clinical.com">andreas@lavi-clinical.com</a></li>
+          <li><a href="mailto:info@lavi-clinical.com">info@lavi-clinical.com</a></li>
           <li><a href="tel:+3725012118">+372 501 2118</a></li>
         </ul>
       </div>
@@ -403,6 +523,7 @@
           <li><a href="/hospitals.html">For hospitals</a></li>
           <li><a href="/validation.html">Validation &amp; evidence</a></li>
           <li><a href="/technology.html">Technology</a></li>
+          <li><a href="/news.html">News &amp; Events</a></li>
           <li><a href="/company.html">Company</a></li>
           <li><a href="/careers.html">Careers</a></li>
         </ul>

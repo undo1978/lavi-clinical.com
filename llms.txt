@@ -7,7 +7,7 @@ Key facts:
 - A planned retrospective multi-reader, multi-case study will evaluate Lävi Delta. It is subject to ethics committee approval and has not started. No performance figures are published.
 - Company: Lävi Clinical Suite OÜ, Aardla tn 62, 50413 Tartu, Estonia. Estonian Business Register code 17396580.
 - Team: Andreas Müürsepp (Founder & CEO, neuroradiologist), Alvar Haug (Co-founder & CTO), Anna-Liisa Rossi (COO).
-- Contact: andreas@lavi-clinical.com
+- Contact: info@lavi-clinical.com
 
 ## Pages
 
@@ -16,6 +16,7 @@ Key facts:
 - [Technology](https://lavi-clinical.com/technology.html): deployment on standard DICOM, quality checks, the change map, the development lifecycle
 - [Validation and evidence](https://lavi-clinical.com/validation.html): the planned reader study and what is not yet established
 - [Lävi MS](https://lavi-clinical.com/lavi-ms.html): a planned multiple sclerosis follow-up workflow
+- [News & Events](https://lavi-clinical.com/news.html): company news and the events where you can meet the team
 - [Company](https://lavi-clinical.com/company.html): team and roadmap
 - [Careers](https://lavi-clinical.com/careers.html)
 - [Legal notice](https://lavi-clinical.com/legal.html)
