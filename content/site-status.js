@@ -67,3 +67,27 @@ const SITE_STATUS = {
     if (label) label.textContent = SITE_STATUS.stageLabels[state];
   }
 })();
+
+// Minimal, privacy-safe analytics for deliberate visitor actions.
+// Page views are handled by the Umami tracker; no personal data or email
+// addresses are sent as custom event properties.
+(function trackWebsiteActions() {
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!(target instanceof Element)) return;
+    var link = target.closest('a[href]');
+    if (!link || !window.umami || typeof window.umami.track !== 'function') return;
+
+    // The top announcement links to the event article, not directly to email.
+    if (link.closest('#news-strip')) {
+      window.umami.track('giant_meet_click');
+      return;
+    }
+
+    // One event for all contact mailto links, across every page. Never send
+    // the recipient, email subject, URL query or other identifying details.
+    if (link.getAttribute('href').toLowerCase().startsWith('mailto:')) {
+      window.umami.track('contact_click');
+    }
+  });
+})();
