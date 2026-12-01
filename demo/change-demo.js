@@ -157,6 +157,14 @@
     Array.prototype.forEach.call(paneEls, function (el, k) { el.classList.toggle('is-shown', k === v); });
   }
 
+  // Track only deliberate, meaningful demo choices. Automatic playback and
+  // slice scrolling are deliberately excluded to avoid noisy analytics.
+  function trackDemo(action, value) {
+    if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track('demo_interaction', { action: action, value: value });
+    }
+  }
+
   // ---- controls ----
   playBtn.addEventListener('click', function () { state.playing = !state.playing; schedule(); });
   mapBtn.addEventListener('click', function () {
@@ -165,10 +173,23 @@
     mapBtn.textContent = state.map ? 'Map on' : 'Map off';
     setAlt();
     draw();
+    trackDemo('toggle_map', state.map ? 'on' : 'off');
   });
   slider.addEventListener('input', function () { stop(); go(parseInt(slider.value, 10) - 1); });
-  Array.prototype.forEach.call(caseBtns, function (b, k) { b.addEventListener('click', function () { selectCase(k); }); });
-  Array.prototype.forEach.call(viewBtns, function (b, k) { b.addEventListener('click', function () { selectView(k); }); });
+  Array.prototype.forEach.call(caseBtns, function (btn, k) {
+    btn.addEventListener('click', function () {
+      if (state.c === k) return;
+      selectCase(k);
+      trackDemo('select_case', k === 0 ? 'brain_metastasis' : 'multiple_sclerosis');
+    });
+  });
+  Array.prototype.forEach.call(viewBtns, function (btn, k) {
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      selectView(k);
+      trackDemo('select_view', ['baseline', 'follow_up', 'follow_up_map'][k]);
+    });
+  });
 
   // wheel over the images pages through the slices (the page scrolls everywhere else)
   var wheelAcc = 0;
