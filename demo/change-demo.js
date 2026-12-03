@@ -13,7 +13,11 @@
     { dir: '/demo/DEMO-BM-05/', n: 100, start: 77, ms: 110,
       label: 'Contrast-enhanced T1 (T1C) MRI of a person with brain metastases' },
     { dir: '/demo/DEMO-MS-03/', n: 11, start: 3, ms: 420,
-      label: 'FLAIR MRI of a person with multiple sclerosis' }
+      label: 'FLAIR MRI of a person with multiple sclerosis' },
+    { dir: '/demo/DEMO-BM-11/', n: 100, start: 64, ms: 110,
+      label: 'Contrast-enhanced T1 (T1C) MRI of a second person with brain metastases' },
+    { dir: '/demo/DEMO-BM-12/', n: 100, start: 57, ms: 110,
+      label: 'Contrast-enhanced T1 (T1C) MRI of a third person with brain metastases' }
   ];
   var LAYERS = ['bl', 'fu', 'map'];
 
@@ -180,7 +184,7 @@
     btn.addEventListener('click', function () {
       if (state.c === k) return;
       selectCase(k);
-      trackDemo('select_case', k === 0 ? 'brain_metastasis' : 'multiple_sclerosis');
+      trackDemo('select_case', ['brain_metastasis', 'multiple_sclerosis', 'brain_metastasis_2', 'brain_metastasis_3'][k]);
     });
   });
   Array.prototype.forEach.call(viewBtns, function (btn, k) {

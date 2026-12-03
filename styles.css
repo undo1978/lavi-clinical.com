@@ -653,6 +653,8 @@ p, li { max-width: var(--measure); }
 .change-demo { display: flex; flex-direction: column; gap: 1rem; }
 .demo-top { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; justify-content: space-between; }
 .demo-cases, .demo-views { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.change-demo .demo-cases { width: 100%; }
+.change-demo .demo-cases button { flex: 1 1 calc(50% - 0.2rem); }  /* four examples: two per row */
 .demo-views { display: none; }
 .change-demo button, .scan-example button {
   font-family: var(--f-mono);
