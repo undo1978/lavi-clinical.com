@@ -34,6 +34,32 @@
 
 /** @type {NewsItem[]} */
 const SITE_NEWS = [
+  // The next three first appeared on the company LinkedIn page; each article
+  // links back to its original post.
+  {
+    date: '2026-12-11',
+    title: 'Two days at GIANT Health London',
+    category: 'Event',
+    summary:
+      'We spent Monday and Tuesday at GIANT Health Event in London. It was also our first international conference as the Lävi team.',
+    url: '/news/giant-health-london-2026-two-days.html',
+  },
+  {
+    date: '2026-12-09',
+    title: 'Estonian HealthTech Reception at the Embassy of Estonia in London',
+    category: 'Event',
+    summary:
+      'As part of our visit to London, we had the pleasure of joining the Estonian HealthTech Reception, bringing together entrepreneurs and healthcare ecosystem representatives from Estonia and the UK.',
+    url: '/news/estonian-healthtech-reception-london-2026.html',
+  },
+  {
+    date: '2026-12-08',
+    title: 'Lävi selected for the DeepTech Accelerator',
+    category: 'News',
+    summary:
+      'We’re proud to be one of 11 teams selected from 63 applicants to join the second cohort of the DeepTech Accelerator!',
+    url: '/news/deeptech-accelerator-2026.html',
+  },
   {
     date: '2026-11-30',
     title: 'Meet Lävi at GIANT Health London',
