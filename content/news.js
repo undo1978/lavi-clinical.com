@@ -41,12 +41,6 @@ const SITE_NEWS = [
     summary:
       "Lävi will be attending GIANT Health in London on 7–8 December 2026, at the Business Design Centre. Attending GIANT? Let's meet.",
     url: '/news/giant-health-london-2026.html',
-    promo: {
-      text: 'Meet Lävi at GIANT Health London · 7–8 December 2026',
-      linkText: 'Meet us',
-      // End of 8 December 2026, London time. London is on GMT (UTC+0) in December.
-      until: '2026-12-08T23:59:59+00:00',
-    },
   },
 ];
 
