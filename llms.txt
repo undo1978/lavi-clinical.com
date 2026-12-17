@@ -17,7 +17,7 @@ Key facts:
 - [Validation and evidence](https://lavi-clinical.com/validation.html): the planned reader study and what is not yet established
 - [Lävi MS](https://lavi-clinical.com/lavi-ms.html): a planned multiple sclerosis follow-up workflow
 - [News & Events](https://lavi-clinical.com/news.html): company news and the events where you can meet the team
-- [Company](https://lavi-clinical.com/company.html): team and roadmap
+- [Company](https://lavi-clinical.com/company.html): team, roadmap, and programmes and support (Estonian Deeptech Startup Network, Health Founders Estonia)
 - [Careers](https://lavi-clinical.com/careers.html)
 - [Legal notice](https://lavi-clinical.com/legal.html)
 - [Privacy](https://lavi-clinical.com/privacy.html)

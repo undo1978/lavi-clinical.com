@@ -550,6 +550,11 @@ p, li { max-width: var(--measure); }
 .site-footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
 .site-footer a { color: var(--panel-text); }
 .site-footer a:hover { color: #FFFFFF; }
+.site-footer .support-line {
+  font-size: 0.95rem;
+  color: var(--panel-text);
+  margin-top: 2.2rem;
+}
 .site-footer .fine {
   font-family: var(--f-mono);
   font-size: 0.75rem;
